@@ -1,6 +1,5 @@
 import pandas as pd
 
-<<<<<<< HEAD
 def process_activepal_files(file_path):
     """
     Processes an ActivPAL CSV file robustly:
@@ -92,14 +91,3 @@ def process_activepal_files(file_path):
     # Step 8: return only step count
     # ----------------------
     return df[['activpal_step_count']]
-=======
-def process_activepal_files(filepath):
-    #  Convert to strings in case they aren't
-    df= pd.read_csv(filepath)
-    df['Time'] = pd.to_datetime(df['Time'], format='%m/%d/%y %I:%M %p')
-    df.rename(columns= {'Time': 'timestamp'}, inplace= True)
-    df=  df.drop(columns= "Time(approx)")
-    df= df.set_index('timestamp').sort_index()
-
-    return df
->>>>>>> b6db5233171de55b07fe7c81d664e43d4bae2a79
