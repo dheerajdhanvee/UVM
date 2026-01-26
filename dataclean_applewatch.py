@@ -2,7 +2,9 @@ import pandas as pd
 from datetime import datetime
 import os
 
+
 def process_apple_files(filepath):
+
     """
     Reads Apple/Polar data files (CSV, XLS, XLSX) and returns processed DataFrames
     for heart rate and step count with proper timestamps.
@@ -41,15 +43,15 @@ def process_apple_files(filepath):
     # Process heart rate
     df_hr = df[df['feature'] == 'heartRate'].copy()
     df_hr.drop(columns='feature', inplace=True)
-    df_hr.rename(columns={'value': 'Apple_HR'}, inplace=True)
-    df_hr['Apple_HR'] = pd.to_numeric(df_hr['Apple_HR'], errors='coerce')
+    df_hr.rename(columns={'value': 'apple_hr'}, inplace=True)
+    df_hr['apple_hr'] = pd.to_numeric(df_hr['apple_hr'], errors='coerce')
     df_hr = df_hr[~df_hr.index.duplicated(keep='first')].set_index('timestamp').sort_index()
     
     # Process step count
     df_stepcount = df[df['feature'] == 'stepCount'].copy()
     df_stepcount.drop(columns='feature', inplace=True)
-    df_stepcount.rename(columns={'value': 'Apple_stepcount'}, inplace=True)
-    df_stepcount['Apple_stepcount'] = pd.to_numeric(df_stepcount['Apple_stepcount'], errors='coerce')
+    df_stepcount.rename(columns={'value': 'apple_step_count'}, inplace=True)
+    df_stepcount['apple_step_count'] = pd.to_numeric(df_stepcount['apple_step_count'], errors='coerce')
     df_stepcount = df_stepcount[~df_stepcount.index.duplicated(keep='first')].set_index('timestamp').sort_index()
     
     return df_hr, df_stepcount

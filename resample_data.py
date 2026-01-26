@@ -1,6 +1,6 @@
 import pandas as pd
 
-def get_resampled_data(df):
+def get_resampled_data(df, frequency= '1min'):
     # Assume df is your DataFrame
     # Make sure 'timestamp' is a datetime index
     df.index = pd.to_datetime(df.index)
@@ -13,10 +13,10 @@ def get_resampled_data(df):
     df_resampled = pd.DataFrame()
 
     # Numeric: mean over 1-minute
-    df_resampled[numeric_cols] = df[numeric_cols].resample('1min').mean()
+    df_resampled[numeric_cols] = df[numeric_cols].resample(frequency).mean()
 
     # Categorical: take first value
     for col in categorical_cols:
-        df_resampled[col] = df[col].resample('1min').first()
+        df_resampled[col] = df[col].resample(frequency).first()
 
     return df_resampled

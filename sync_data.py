@@ -1,6 +1,6 @@
 import pandas as pd
 
-def get_sync_data(dfs: dict, freq: str = '1s') -> pd.DataFrame:
+def get_sync_data(dfs: dict, freq: str = '1min') -> pd.DataFrame:
     """
     Synchronize multiple time-indexed DataFrames to a common timeline.
 
@@ -45,7 +45,7 @@ def get_sync_data(dfs: dict, freq: str = '1s') -> pd.DataFrame:
     reindexed_dfs = []
     for label, df in dfs.items():
         aligned_df = df.reindex(common_timeline)
-        aligned_df = aligned_df.add_suffix(f'_{label}')
+        # aligned_df = aligned_df.add_suffix(f'_{label}')
         reindexed_dfs.append(aligned_df)
 
     # Concatenate along columns

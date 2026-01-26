@@ -2,7 +2,7 @@ import pandas as pd
 from datetime import datetime, timedelta
 import os
 
-def process_polar_file(filepath, sheet_name):
+def process_polar_files(filepath, sheet_name=None):
     """
     Reads a Polar CSV or Excel file and returns a processed DataFrame with proper datatypes
     and a timestamp column starting from start_time incremented by 1 second.
@@ -12,7 +12,8 @@ def process_polar_file(filepath, sheet_name):
     if ext in ['.xls', '.xlsx']:
         df = pd.read_excel(filepath, sheet_name=sheet_name)
     elif ext == '.csv':
-        df = pd.read_csv(filepath)
+        # df = pd.read_csv(filepath)
+        df = pd.read_csv(filepath, low_memory=False)
     else:
         raise ValueError(f"Unsupported file type: {ext}")
 
@@ -61,11 +62,11 @@ def process_polar_file(filepath, sheet_name):
         "duration",
         # "sampling_rate",
         "HR"
-    ]].rename(columns={'HR': "Polar_HR"})
+    ]].rename(columns={'HR': "polar_hr"})
 
     # Set index
     final_df = final_df.set_index('timestamp').sort_index()
-    final_df= final_df[["Polar_HR"]]
+    final_df= final_df[["polar_hr"]]
 
 
     return final_df
